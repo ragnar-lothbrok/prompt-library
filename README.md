@@ -31,3 +31,7 @@ python3 prompts.py get research-brief question="How many cafes in Pune open befo
 3. Run `python3 prompts.py check`, then commit.
 
 Keep out passwords, keys, customer names and private work material. This repo is public.
+
+## Licence
+
+[MIT](LICENSE). Use the prompts anywhere; keep the copyright notice.
