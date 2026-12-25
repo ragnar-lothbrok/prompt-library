@@ -37,11 +37,17 @@ def load_all():
 
 
 def index(prompts):
-    rows = ["| Prompt | What it does | Tags |", "|---|---|---|"]
+    folders = {}
     for p in prompts:
-        link = p["path"].relative_to(ROOT).as_posix()
-        rows.append(f"| [{p['title']}]({link}) | {p['description']} | {p['tags']} |")
-    return "\n".join(rows)
+        folders.setdefault(p["path"].parent.name, []).append(p)
+    links = [f"[{f.capitalize()}](#{f}) ({len(items)})" for f, items in folders.items()]
+    lines = [f"**{len(prompts)} prompts:** " + " · ".join(links)]
+    for folder, items in folders.items():
+        lines += ["", f"### {folder.capitalize()}", "", "| Prompt | What it does |", "|---|---|"]
+        for p in items:
+            link = p["path"].relative_to(ROOT).as_posix()
+            lines.append(f"| [{p['title']}]({link}) | {p['description']} |")
+    return "\n".join(lines)
 
 
 def with_index(readme, prompts):
